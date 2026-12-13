@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "seed": 44,
+  "objective": "static delivered bytes, same canonical coverage",
+  "baseline": "Entry and all six references",
+  "candidate": "entry plus declared routes",
+  "dataset": [
+    [
+      "development",
+      "quick",
+      []
+    ],
+    [
+      "development",
+      "math",
+      [
+        "models",
+        "proofs"
+      ]
+    ],
+    [
+      "validation",
+      "deep",
+      [
+        "operations",
+        "models",
+        "validation"
+      ]
+    ],
+    [
+      "validation",
+      "evidence",
+      [
+        "sources"
+      ]
+    ],
+    [
+      "validation",
+      "critical",
+      [
+        "validation",
+        "operations"
+      ]
+    ],
+    [
+      "validation",
+      "all",
+      [
+        "models",
+        "proofs",
+        "validation",
+        "operations",
+        "sources",
+        "optimization"
+      ]
+    ]
+  ],
+  "control": "local warm filesystem, no paid calls, identical texts, fixed seed order per pair",
+  "sealed_heldout": false,
+  "promotion": false
+}

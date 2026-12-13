@@ -1,0 +1,53 @@
+{
+  "synthetic": true,
+  "granularity": {
+    "B": 500,
+    "R": 12000,
+    "k": 2,
+    "r": 60,
+    "h": 100,
+    "limit": 60
+  },
+  "partition": {
+    "sizes": {
+      "guard": 100,
+      "read": 400,
+      "cost": 300,
+      "math": 700
+    },
+    "core": [
+      "guard"
+    ],
+    "deps": {
+      "cost": [
+        "read"
+      ]
+    },
+    "tasks": [
+      [
+        [
+          "cost"
+        ],
+        0.4
+      ],
+      [
+        [
+          "math"
+        ],
+        0.1
+      ],
+      [
+        [],
+        0.5
+      ]
+    ],
+    "r": 10,
+    "h": 30
+  },
+  "roi": {
+    "horizon": 10,
+    "saving": 15,
+    "setup": 200,
+    "fixed": 5
+  }
+}
