@@ -1,0 +1,19 @@
+{
+  "experiment": "E7",
+  "provider": "test",
+  "fixed": "large",
+  "worker": "large",
+  "effort": "standard",
+  "candidate_effort": "low",
+  "domain": "routine",
+  "setup": 2,
+  "loss": 50,
+  "min_cases": 2,
+  "max_error_bp": 1000,
+  "min_recall_bp": 9500,
+  "families": [
+    "a",
+    "b"
+  ],
+  "policy_id": "synthetic-v1"
+}

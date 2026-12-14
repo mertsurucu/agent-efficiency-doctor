@@ -1,0 +1,247 @@
+{
+  "synthetic": true,
+  "work": {
+    "assigned": 2,
+    "cap": 20,
+    "pairs": [
+      {
+        "task": "independent",
+        "group": "independent",
+        "old": {
+          "task": "independent",
+          "complete": true,
+          "seconds": 12,
+          "charges": 1,
+          "agents": [
+            {
+              "id": "lead",
+              "parent": null,
+              "interrupted": false,
+              "spans": [
+                [
+                  "independent0a",
+                  0,
+                  6,
+                  6
+                ]
+              ]
+            }
+          ],
+          "human": [
+            [
+              "q",
+              "review",
+              6,
+              10
+            ],
+            [
+              "q",
+              "rework",
+              10,
+              12
+            ]
+          ],
+          "outcome": "failed",
+          "merge_error": false,
+          "duplicates": 0,
+          "inherited_tokens": 0
+        },
+        "new": {
+          "task": "independent",
+          "complete": true,
+          "seconds": 8,
+          "charges": 2,
+          "agents": [
+            {
+              "id": "lead",
+              "parent": null,
+              "interrupted": false,
+              "spans": [
+                [
+                  "independent1a",
+                  0,
+                  6,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "child",
+              "parent": "lead",
+              "interrupted": false,
+              "spans": [
+                [
+                  "independent1b",
+                  2,
+                  7,
+                  4
+                ]
+              ]
+            }
+          ],
+          "human": [
+            [
+              "p",
+              "review",
+              4,
+              7
+            ]
+          ],
+          "outcome": "accepted",
+          "merge_error": false,
+          "duplicates": 0,
+          "inherited_tokens": 50
+        }
+      },
+      {
+        "task": "coupled",
+        "group": "coupled",
+        "old": {
+          "task": "coupled",
+          "complete": true,
+          "seconds": 12,
+          "charges": 1,
+          "agents": [
+            {
+              "id": "lead",
+              "parent": null,
+              "interrupted": false,
+              "spans": [
+                [
+                  "coupled0a",
+                  0,
+                  6,
+                  6
+                ]
+              ]
+            }
+          ],
+          "human": [
+            [
+              "q",
+              "review",
+              6,
+              10
+            ],
+            [
+              "q",
+              "rework",
+              10,
+              12
+            ]
+          ],
+          "outcome": "accepted",
+          "merge_error": false,
+          "duplicates": 0,
+          "inherited_tokens": 0
+        },
+        "new": {
+          "task": "coupled",
+          "complete": true,
+          "seconds": 12,
+          "charges": 2,
+          "agents": [
+            {
+              "id": "lead",
+              "parent": null,
+              "interrupted": false,
+              "spans": [
+                [
+                  "coupled1a",
+                  0,
+                  6,
+                  6
+                ]
+              ]
+            },
+            {
+              "id": "child",
+              "parent": "lead",
+              "interrupted": true,
+              "spans": [
+                [
+                  "coupled1b",
+                  2,
+                  7,
+                  4
+                ]
+              ]
+            }
+          ],
+          "human": [
+            [
+              "q",
+              "review",
+              6,
+              10
+            ],
+            [
+              "q",
+              "rework",
+              10,
+              12
+            ]
+          ],
+          "outcome": "failed",
+          "merge_error": true,
+          "duplicates": 1,
+          "inherited_tokens": 50
+        }
+      }
+    ]
+  },
+  "exposure": {
+    "events": [
+      {
+        "id": "1",
+        "task": "a",
+        "agent": "main",
+        "sequence": 1,
+        "tokenizer": "test",
+        "tools": {
+          "a": 10,
+          "b": 990
+        },
+        "calls": [],
+        "complete": true,
+        "critical_recall": true,
+        "permissions_unchanged": true,
+        "full": 100,
+        "kept": 10,
+        "lookup": 0,
+        "rescue": 80,
+        "retries": 0,
+        "rescue_ms": 10,
+        "reads": 0,
+        "rescues": 1
+      },
+      {
+        "id": "2",
+        "task": "a",
+        "agent": "main",
+        "sequence": 2,
+        "tokenizer": "test",
+        "tools": {
+          "a": 10,
+          "b": 990
+        },
+        "calls": [
+          "a"
+        ],
+        "complete": true,
+        "critical_recall": true,
+        "permissions_unchanged": true,
+        "full": 100,
+        "kept": 10,
+        "lookup": 120,
+        "rescue": 0,
+        "retries": 0,
+        "rescue_ms": 0,
+        "reads": 1,
+        "rescues": 0
+      }
+    ],
+    "expected": 2,
+    "tokenizer": "test"
+  }
+}

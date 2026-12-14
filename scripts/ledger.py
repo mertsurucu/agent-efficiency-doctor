@@ -389,3 +389,55 @@ def price(requests, tariffs, receipt=None):
         tariff_digest=digest(tariffs),
         difference=money(total - rate(receipt)) if receipt is not None else None,
     )
+
+
+def exposure(events, expected, tokenizer):
+    """Stream consecutive tool availability per task and agent, without tool names in output."""
+    from models import counts, key, recovery
+
+    counts(expected)
+    require(expected == len(events) > 0)
+    key(tokenizer)
+    exposed, called, streams, seen = set(), set(), {}, set()
+    mass = episode = immediate = outside = 0
+    for event in events:
+        require(event["tokenizer"] == tokenizer and key(event["id"]) not in seen)
+        seen.add(event["id"])
+        require(
+            event["complete"] is True
+            and event["critical_recall"] is True
+            and event["permissions_unchanged"] is True
+        )
+        stream = key(event["task"]), key(event["agent"])
+        previous, active = streams.get(stream, (0, {}))
+        counts(event["sequence"])
+        require(event["sequence"] == previous + 1)
+        require(type(event["calls"]) is list)
+        calls = {key(tool) for tool in event["calls"]}
+        tools = event["tools"]
+        require(type(tools) is dict)
+        outside += len(calls - tools.keys())
+        exposed.update(tools)
+        called.update(calls & tools.keys())
+        current = {}
+        for tool, size in tools.items():
+            counts(size)
+            prior, used = active.get(key(tool), (0, False))
+            mass += size
+            if tool in calls:
+                immediate += size
+                if not used:
+                    episode += prior
+                used = True
+            if used:
+                episode += size
+            current[tool] = prior + size, used
+        streams[stream] = event["sequence"], current
+    return dict(
+        distinct=ratio(len(called), len(exposed)),
+        outside=outside,
+        mass=mass,
+        episode=ratio(episode, mass),
+        same_request=ratio(immediate, mass),
+        recovery=None if outside else recovery(events),
+    )

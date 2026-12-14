@@ -204,7 +204,12 @@ def run(a):
     if a.mode == "evaluate":
         return evaluate(data, a.pin, a.review_key, a.artifacts)
     if a.mode == "deep":
+        from ledger import exposure
+        from review import work
+
         ops = dict(
+            work=work,
+            exposure=exposure,
             granularity=granularity,
             partition=partition,
             roi=roi,

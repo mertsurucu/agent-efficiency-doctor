@@ -36,6 +36,8 @@ Historical proposals. See the [implementation benchmark](../benchmark.md) for su
 
 ## Conditional work
 
+See the [A6–A9 implementation record](../observations.md) for shipped measurements, offline checks and outstanding external studies.
+
 | ID | Objective, target and dependency | Model, attribution and expected value | Acceptance, risk and rollback |
 |---|---|---|---|
 | A6 · P2 | After A1/A5, add optional exposure and recovery observations to ledger.py and models.py | H, J, M, O, K. Estimate weighted utilization, rescue load and conditional savings. Locate candidate reads | E2/E4/E5/E9, no missed critical evidence or new permissions. Discard experimental fields if coverage is incomplete |

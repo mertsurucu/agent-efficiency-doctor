@@ -48,3 +48,5 @@ For endpoint width $w$, separation $d>0$ and allocated type II error $b$, plan a
 Report first and eventual success, retry and critical error rates, median, standard deviation, worst case, fifth percentile quality and 95th percentile latency and tokens. Nearest-rank tails are descriptive. Group failures by cause. For optional composite scores freeze weights, direction and reference intervals, clip to [0, 1], invert cost axes and scale by 100. Without a justified scale report the underlying measures.
 
 For a worked separation of visible checks and hidden execution see [RSI-Exam §5.4](https://arxiv.org/html/2612.12838v1). For equivalence and distinct retention claims see [Lakens (2017)](https://doi.org/10.1177/1948550617697177). The CLI does not authenticate independent review.
+
+Deep `work` separates elapsed seconds, exclusive child charges and active human minutes. Compare independent and coupled tasks separately. Missing review time stays unknown. Only report incremental success per added cost above zero within budget. External effort trials never change policy.

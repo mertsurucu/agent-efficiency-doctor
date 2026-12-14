@@ -249,3 +249,36 @@ def evsi(losses, weights):
         return sum(a * b for a, b in zip(v, weights))
 
     return min(map(avg, zip(*losses))) - avg(map(min, losses))
+
+
+def counts(*values):
+    """Exact nonnegative observations. Booleans are not counts."""
+    require(all(type(v) is int and v >= 0 for v in values))
+
+
+def key(value):
+    require(type(value) is str and value.strip())
+    return value
+
+
+def recovery(rows):
+    """Sum matched loads before taking means, including each rescue exactly once."""
+    sums = dict(full=0, kept=0, lookup=0, rescue=0, retries=0, rescue_ms=0)
+    rescued = reads = 0
+    for row in rows:
+        for name in sums:
+            counts(row[name])
+            sums[name] += row[name]
+        counts(row["reads"], row["rescues"])
+        require(row["rescues"] or not (row["rescue"] or row["rescue_ms"]))
+        reads += row["reads"]
+        rescued += row["rescues"]
+    net = sums["full"] - sum(sums[k] for k in ("kept", "lookup", "rescue", "retries"))
+    return dict(
+        **sums,
+        reads=reads,
+        rescues=rescued,
+        net=net,
+        mean_net=ratio(net, len(rows)),
+        reduction=ratio(net, sums["full"]),
+    )

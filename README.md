@@ -15,6 +15,12 @@ python3 -B scripts/doctor.py deep benchmarks/example.json | python3 -B scripts/r
 
 The first command after checkout checks the entry point and local links. The second runs three independent synthetic examples. Look for an optimal split of **20**, a partition cost of **485**, and a net return of **−55**. The report stays `INCONCLUSIVE` because a model alone cannot establish production quality.
 
+## Check the cost of a shortcut
+
+Run `python3 -B scripts/doctor.py deep benchmarks/observations.json | python3 -B scripts/review.py` from the checkout. The sample uses half the available tools by count but only 1% by schema mass. Recovery turns a projected saving into a loss. The same report separates elapsed time from child and human work.
+
+See the [observation contracts and offline trial](docs/observations.md) for paired examples, formulas, benchmarks and limits. These analyses cannot change the active model or grant permissions.
+
 ## Why splitting can help
 
 Suppose a skill has $B$ mandatory tokens and $R$ optional tokens. Split the latter into $N$ equal references. Each link costs $r$ tokens on every activation. Each read adds $h$ tokens of overhead. If a task reads an average of $k$ distinct references, its expected load is

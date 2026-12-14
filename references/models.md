@@ -24,3 +24,5 @@ Add discovery and activation-weighted conditional loads. Count shared overhead o
 Filter infeasible options before comparing Pareto frontiers. Minimize each axis, using 1 − quality for loss. For robust comparisons use worst-case costs over justified scenarios. Normalize preferences and units before weighting, avoid counting success twice and report sensitivity. The Python helper `evsi` takes possible observations as rows and actions as columns of expected losses. It cannot waive required tests.
 
 For cost attribution see [HarnessTax Appendix G](https://arxiv.org/html/2612.05657v1). The placement and partition formulas above are independent models. Test routing overhead empirically as in [MiniMax Code Table 3](https://arxiv.org/html/2612.13801v1).
+
+For optional deep `exposure`, compare distinct use, schema mass used within uninterrupted task-agent episodes and same-request mass. Sum matched full loads minus kept, lookup, rescue and retry loads before averaging. Require complete observations, preserved critical recall and unchanged permissions. Outside calls invalidate savings. Never prune by utilization alone.
