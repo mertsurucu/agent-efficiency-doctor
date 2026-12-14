@@ -46,3 +46,5 @@ Critical mean declines and per-task floor violations require revision. A failed 
 For endpoint width $w$, separation $d>0$ and allocated type II error $b$, plan at least $\lceil w^2(\sqrt{-\log a}+\sqrt{-\log b})^2/(2d^2)\rceil$ independent pairs. Allow slack for strict inequalities. Allocate error across joint endpoints and take the largest requirement. Correlated tasks require a new design. See [derivations](proofs.md).
 
 Report first and eventual success, retry and critical error rates, median, standard deviation, worst case, fifth percentile quality and 95th percentile latency and tokens. Nearest-rank tails are descriptive. Group failures by cause. For optional composite scores freeze weights, direction and reference intervals, clip to [0, 1], invert cost axes and scale by 100. Without a justified scale report the underlying measures.
+
+For a worked separation of visible checks and hidden execution see [RSI-Exam §5.4](https://arxiv.org/html/2612.12838v1). For equivalence and distinct retention claims see [Lakens (2017)](https://doi.org/10.1177/1948550617697177). The CLI does not authenticate independent review.

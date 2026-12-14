@@ -10,7 +10,7 @@ import tomllib
 from pathlib import Path
 
 from catalog import candidates, inspect_entry
-from judge import decision, digest
+from judge import digest, evaluate
 from ledger import ledger, profile
 from models import granularity, merge, partition, placement, require, roi, routing
 
@@ -202,7 +202,7 @@ def run(a):
     if a.mode == "ledger":
         return ledger(data)
     if a.mode == "evaluate":
-        return decision(data, a.pin)
+        return evaluate(data, a.pin, a.review_key, a.artifacts)
     if a.mode == "deep":
         ops = dict(
             granularity=granularity,
@@ -255,7 +255,15 @@ def main():
         type=Path,
         help="Scan only this parent of skill folders with quick or candidates",
     )
+    parser.add_argument(
+        "--review-key", help="Trusted Ed25519 public key in hex for signed evaluation"
+    )
+    parser.add_argument(
+        "--artifacts", type=Path, help="Local directory of fixed review artifacts"
+    )
     a = parser.parse_args()
+    if (a.review_key or a.artifacts) and a.mode != "evaluate":
+        parser.error("Review options require evaluate")
     o = dict(
         schema_version="1",
         units="bytes, counts, tokens or declared common resource unit",
@@ -280,6 +288,8 @@ def main():
                 "Cached link status may be stale. Recheck before acceptance."
             )
         print(json.dumps(o, allow_nan=False))
+        if o["status"] == "BLOCKED":
+            return 2
     except Exception:
         o.update(
             value=None,

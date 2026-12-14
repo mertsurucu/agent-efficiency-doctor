@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "requests": [
+    {
+      "scope": "request", "origin": "synthetic", "id": "request-1",
+      "task": "task-1", "agent": "root", "parent": null, "attempt": 1,
+      "input_mode": "inclusive", "input_tokens": 100, "cached_input_tokens": 40,
+      "writes": {"short": 10}, "cache_write_input_tokens": 10,
+      "output_tokens": 20, "reasoning_output_tokens": 5, "total_tokens": 120,
+      "sku": "demo", "date": "2026-01-02", "extras": "0"
+    }
+  ],
+  "tariffs": [
+    {
+      "sku": "demo", "currency": "USD", "status": "effective",
+      "from": "2026-01-01", "until": "2027-01-01", "source": "synthetic",
+      "fresh": "1", "cached": "0.1", "writes": {"short": "1.25"}, "output": "4"
+    }
+  ],
+  "receipt": "0.0001465"
+}

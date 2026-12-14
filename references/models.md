@@ -22,3 +22,5 @@ Measure peak occupancy as the maximum observed context load and utilization as t
 Add discovery and activation-weighted conditional loads. Count shared overhead once. For model fallback include routing, initial work and escalation probability times conditional extra cost. Include all distinct child, coordination, merge and evaluation work. The longest dependency path bounds elapsed time from below. Compare compaction plus remaining work against continued execution only after checking retention.
 
 Filter infeasible options before comparing Pareto frontiers. Minimize each axis, using 1 − quality for loss. For robust comparisons use worst-case costs over justified scenarios. Normalize preferences and units before weighting, avoid counting success twice and report sensitivity. The Python helper `evsi` takes possible observations as rows and actions as columns of expected losses. It cannot waive required tests.
+
+For cost attribution see [HarnessTax Appendix G](https://arxiv.org/html/2612.05657v1). The placement and partition formulas above are independent models. Test routing overhead empirically as in [MiniMax Code Table 3](https://arxiv.org/html/2612.13801v1).

@@ -7,3 +7,7 @@
 For offline static counts, set `TIKTOKEN_CACHE_DIR` to a trusted cache containing both `o200k_base` and `cl100k_base` dictionaries. Run `python3 -B scripts/tokens.py` in an environment with tiktoken installed. The helper blocks socket access. Encoding counts cannot establish a model's serialization, context occupancy or billing.
 
 Label findings by evidence type. Distinguish conditional proofs, controlled measurements, statistical estimates, models, heuristics, assumptions, hypotheses and unknowns. Record the method and limits of each claim.
+
+## Evidence by decision
+
+[Harness comparisons](https://arxiv.org/html/2612.05657v1), [tool deferral](https://arxiv.org/html/2612.13801v1), [minimal orchestration](https://arxiv.org/html/2612.02442v2) and [hidden execution](https://arxiv.org/html/2612.12838v1) motivate experiments. Effects depend on workload. Compare [Codex](https://github.com/openai/codex/blob/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/protocol/src/protocol.rs#L2626-L2673), [Claude](https://code.claude.com/docs/en/monitoring-usage) and [Gemini](https://ai.google.dev/gemini-api/docs/caching) before combining counters. The checkout keeps full attribution and limitations in `docs/research/`.

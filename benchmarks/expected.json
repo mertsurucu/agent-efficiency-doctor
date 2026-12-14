@@ -1,0 +1,10 @@
+{
+  "quick": ["entry"],
+  "math": ["entry", "proofs", "models"],
+  "deep": ["entry", "validation", "models", "operations"],
+  "evidence": ["entry", "sources"],
+  "critical": ["entry", "operations", "validation"],
+  "all": ["entry", "optimization", "validation", "proofs", "sources", "operations", "models"],
+  "cleanup": ["entry", "optimization"],
+  "unrelated": []
+}

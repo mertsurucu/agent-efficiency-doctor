@@ -49,6 +49,29 @@ def render(x):
     ]:
         if k in v and type(v[k].get(m)) in (float, int):
             yield "- " + k + " " + m + " " + str(v[k][m])
+    if "comparison" in v:
+        report = v["comparison"]
+        yield (
+            "Independent verification passed."
+            if v.get("verified_acceptance") is True
+            else "No verified acceptance."
+        )
+        for k in ("assigned", "htr", "hec", "cr"):
+            value = report.get(k)
+            yield f"- {k} {value}" if type(value) in (float, int) else f"- {k} UNKNOWN"
+        for arm in ("old", "new"):
+            for k in (
+                "total",
+                "missing_cost",
+                "failed_gates",
+                "unknown_outcomes",
+                "cps",
+                "qae",
+                "residual",
+            ):
+                value = report.get(arm, {}).get(k)
+                if type(value) in (int, float):
+                    yield f"- {arm} {k} {value}"
     if v.get("synthetic"):
         yield "Synthetic scenario only."
     yield "Check evidence coverage and critical gates before comparing. No change applied."

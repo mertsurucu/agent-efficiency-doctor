@@ -165,15 +165,47 @@ def estimate(counts):
     return dict(p=ratio(x, n), mean_reads=ratio(sum(counts), n), wilson=wilson(x, n))
 
 
+def amount(value):
+    """Parse bounded base-10 inputs exactly. Strings preserve caller precision."""
+    from decimal import Decimal
+    from fractions import Fraction
+
+    require(type(value) in (str, int, float) and len(str(value)) <= 64)
+    number = Decimal(str(value))
+    require(number.is_finite() and abs(number.as_tuple().exponent) <= 64)
+    return Fraction(number)
+
+
 def roi(horizon, saving, setup, fixed, per=0):
-    pos(horizon, setup, fixed, per)
-    require(m.isfinite(saving))
-    invest = setup + fixed + horizon * per
-    net = horizon * saving - invest
+    # Allow one representation step at a recovery boundary for legacy floats.
+    # Decimal strings and integers use strict arithmetic throughout.
+    values = (horizon, saving, setup, fixed, per)
+    H, d, F, f, v = map(amount, values)
+    require(min(H, F, f, v) >= 0)
+    investment = F + f + H * v
+    net = H * d - investment
+    margin = d - v
+    recovery = None
+    approximate = any(type(x) is float for x in values[1:]) and not any(
+        isinstance(x, str) for x in values[1:]
+    )
+    if margin > 0:
+        recovery = m.ceil((F + f) / margin)
+        if approximate and recovery > 1:
+            lower = (recovery - 1) * margin
+            if F + f - lower <= m.ulp(float(F + f)):
+                recovery -= 1
+    if (
+        approximate
+        and margin > 0
+        and H == recovery
+        and abs(net) <= m.ulp(float(investment))
+    ):
+        net = 0
     return dict(
-        net=net,
-        roi=ratio(net, invest),
-        break_even=m.ceil((setup + fixed) / (saving - per)) if saving > per else None,
+        net=float(net),
+        roi=float(net / investment) if investment else None,
+        break_even=recovery,
     )
 
 

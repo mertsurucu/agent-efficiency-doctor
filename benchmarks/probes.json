@@ -1,0 +1,4 @@
+[
+  ["validation", "cleanup", ["optimization"]],
+  ["validation", "unrelated", null]
+]

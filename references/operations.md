@@ -30,3 +30,5 @@ Set time, token, trial and currency limits. Stop at the first limit. Use existin
 For metadata edits verify structure and routing. Add paired regressions for behavior changes and independent held-out review for safety, permissions or critical semantics. Preserve mandatory checks at every risk level.
 
 The CLI never applies changes. For authorized changes, isolate the candidate, review the diff and retain independent hashes of the original, candidate, workload, rubric and evaluator. Create and verify a separate backup. Require independent acceptance and all gates. Under an exclusive lock recheck the original hash, replace atomically on the same filesystem and verify. Restore the verified backup only if the live hash matches the applied version. Stop on conflicts.
+
+For disjoint physical usage see [ledger v2](../benchmarks/usage-v2.json). Explicitly specify inclusive or exclusive input and tiered writes. Never infer missing counters. The source checkout documents pricing, signed review and paired reports in `docs/contracts.md`. Legacy statistical ACCEPT alone leaves `verified_acceptance` false.

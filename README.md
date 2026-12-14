@@ -2,7 +2,7 @@
 
 A local, read-only [Agent Skill](https://agentskills.io/specification) and Python CLI for answering a practical question **Which changes reduce context or cost while preserving verified task outcomes?**
 
-Inspect skill catalogs, reconcile token counts, model when to split instructions and compare paired runs. The core uses Python 3.11+ with no third-party packages, API keys or model calls.
+Inspect skill catalogs, reconcile token counts, model when to split instructions and compare paired runs. The core uses Python 3.11+ with no third-party packages, API keys or model calls. Signed review and static token counting are optional extras.
 
 ## Try it in a minute
 
@@ -73,6 +73,15 @@ The [sample ledger](benchmarks/usage.json) records 100 input tokens including 40
 
 Without `--skills-dir`, catalog commands use Codex and shared user paths. Only `profile` decodes native session logs, currently for selected Codex events. See [input formats and privacy](references/operations.md) and the [optimization checklist](references/optimization.md). Keep reports private. Never submit real logs in issues.
 
+## Verify measurements
+
+```sh
+python3 -B scripts/doctor.py ledger benchmarks/usage-v2.json
+python3 -B scripts/bench.py --release
+```
+
+The versioned example reconciles cached reads, tiered writes and a synthetic receipt. Paired reports keep failures in cost totals. Optional Ed25519 verification binds the plan, artifacts and results to a trusted reviewer. Legacy ACCEPT is statistical only. Check `verified_acceptance` separately. See [contracts and examples](docs/contracts.md) and [local benchmark results](docs/benchmark.md).
+
 ## Development
 
 ```sh
@@ -80,6 +89,10 @@ python3 -B -m unittest discover -s tests -v
 python3 -B scripts/bench.py
 ```
 
-Pass the printed pin to `python3 -B scripts/bench.py PIN` to replay six synthetic routes against the same snapshot. This checks delivered bytes and reference coverage. It cannot measure model quality or billing. Optional `scripts/tokens.py` needs `tiktoken` (tested with 0.14.0) and cached dictionaries for both encodings. See [sources and limits](references/sources.md).
+Run `python3 -B scripts/bench.py PIN DESIGN_PIN` with both printed digests for eight synthetic routes. Passing only PIN replays the original six. This checks delivered bytes and reference coverage. It cannot measure model quality or billing. Optional `scripts/tokens.py` needs `tiktoken` (tested with 0.14.0) and cached dictionaries for both encodings. See [sources and limits](references/sources.md).
 
 Released under the [MIT License](LICENSE).
+
+## Research notes
+
+The [evidence inventory](docs/research/research-inventory.md) and [integration decisions](docs/research/integration-decisions.md) separate published findings from proposed changes. Start with the [local audit](docs/research/gap-analysis.md) or the [benchmark design](docs/research/benchmark-plan.md). The archive stays outside the skill installation.
